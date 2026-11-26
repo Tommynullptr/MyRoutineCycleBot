@@ -14,6 +14,8 @@ from telegram.ext import (
     filters,
 )
 
+from config import MAX_ACTIVITIES
+
 
 
 # For debugging
@@ -25,7 +27,6 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 
 TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 
-MAX_ACTIVITIES = 10
 ADD_NAME, ADD_DESCRIPTION, DELETE_ACTIVITY, REORDER_ACTIVITIES, SET_CURRENT = range(5)
 MAIN_KEYBOARD = ReplyKeyboardMarkup(
     [

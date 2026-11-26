@@ -1,8 +1,9 @@
-#TODO: put database management here
 #TODO: check for single responsability principle: in this file i only want metods that manage queries
 
 import os
 import psycopg
+
+from config import MAX_ACTIVITIES
 
 
 DatabaseError = psycopg.Error
@@ -30,10 +31,10 @@ def initialize_database() -> None:
         )
 
         connection.execute(
-            """
+            f"""
             CREATE TABLE IF NOT EXISTS routine_activities (
                 telegram_user_id BIGINT NOT NULL REFERENCES user_routines(telegram_user_id) ON DELETE CASCADE,
-                position INTEGER NOT NULL CHECK (position >= 0 AND position < 10),
+                position INTEGER NOT NULL CHECK (position >= 0 AND position < {MAX_ACTIVITIES}),
                 name TEXT NOT NULL,
                 description TEXT NOT NULL,
                 PRIMARY KEY (telegram_user_id, position)
